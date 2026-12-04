@@ -28,8 +28,10 @@ jobs:
           curl -sSfL https://downloads.mysql.com/docs/world-db.zip -o world.zip
           unzip -q world.zip
           mysql -h 127.0.0.1 -u root < world-db/world.sql
+      # setuptools provides distutils and pkg_resources, which older packages pulled in
+      # by ydata-profiling still import and Python 3.12 no longer ships.
       - run: >-
           pip install nbclient nbformat ipykernel numpy pandas scipy scikit-learn
           matplotlib seaborn plotly mlxtend requests beautifulsoup4 lxml
-          ydata-profiling mysql-connector-python
+          ydata-profiling mysql-connector-python "setuptools<81"
       - run: python .github/scripts/run_notebooks.py
