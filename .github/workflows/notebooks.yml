@@ -33,5 +33,5 @@ jobs:
       - run: >-
           pip install nbclient nbformat ipykernel numpy pandas scipy scikit-learn
           matplotlib seaborn plotly mlxtend requests beautifulsoup4 lxml
-          ydata-profiling mysql-connector-python "setuptools<81"
+          "ydata-profiling>=4.16" mysql-connector-python "setuptools<81"
       - run: python .github/scripts/run_notebooks.py
