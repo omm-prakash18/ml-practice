@@ -15,6 +15,9 @@ SKIP = {
     "day15 - working with csv files/working-with-csv.ipynb",
     # Scrapes 1,000 live pages of ambitionbox.com, which now blocks scripts and changed its markup.
     "day18-pandas-dataframe-using-web-scraping/day18.ipynb",
+    # ydata-profiling's dependency chain calls numba.generated_jit, removed in numba 0.59;
+    # older numba does not support NumPy 2 / Python 3.12.
+    "day22-pandas-profiling/day22.ipynb",
 }
 
 failed = []
