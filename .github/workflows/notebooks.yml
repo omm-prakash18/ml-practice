@@ -1,0 +1,37 @@
+name: Run notebooks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      mysql:  # day16 reads the MySQL "world" sample database as root with no password
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load the world sample database
+        run: |
+          curl -sSfL https://downloads.mysql.com/docs/world-db.zip -o world.zip
+          unzip -q world.zip
+          mysql -h 127.0.0.1 -u root < world-db/world.sql
+      # setuptools provides distutils and pkg_resources, which older packages pulled in
+      # by ydata-profiling still import and Python 3.12 no longer ships.
+      - run: >-
+          pip install nbclient nbformat ipykernel numpy pandas scipy scikit-learn
+          matplotlib seaborn plotly mlxtend requests beautifulsoup4 lxml
+          "ydata-profiling>=4.16" mysql-connector-python "setuptools<81"
+      - run: python .github/scripts/run_notebooks.py
